@@ -59,7 +59,7 @@ npm run evidence     # Playwright 截图 + 实测值，写入 docs/screens 与 d
 
 - 前端只做格式校验：金额必须是不超过 2 位小数的非负数；整数项必须是整数。
 - 元与分：`parseYuanToCents('12.34') === 1234`，提交的 `monthlyAmountCents`、`floorAmountCents` 都是整数分；回显时 `centsToInput(1234) === '12.34'`。字符串解析不经过浮点乘法。
-- 业务规则由接口裁决：底价需低于标准月单价、租期折扣 0 到 90%、起始月数递增、付款调整 -50 到 50、数量折扣 0 到 60%、封顶天数不小于赠送天数、押金 0 到 6，违规时返回 422 与 `errors[].path`。
+- 规则判定在 mock API 层（`src/api/mockServer.ts` 的 `validateRuleSet`，:44-121）：底价需低于标准月单价、租期折扣 0 到 90%、起始月数递增、付款调整 -50 到 50、数量折扣 0 到 60%、封顶天数不小于赠送天数、押金 0 到 6；违规时 `publish` 返回 422 与 `errors[].path`，前端只做错误路径到单元格的映射与展示。
 - 422 的 path 与前端单元格一一对应，例如 `products[1].floorAmountCents`、`termTiers[1].discountPct`、`freeRent.capDays`；映射不到时在错误区展示原始 path，不会静默丢弃。
 
 ## 目录结构
