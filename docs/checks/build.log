@@ -1,0 +1,15 @@
+# 类型检查与生产构建输出
+$ npm run build
+
+> clawhunt-2416-price-rule-editor@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v6.0.3 building for production...
+transforming...
+✓ 3914 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.32 kB
+dist/assets/index-s4S0bITE.css   93.43 kB │ gzip: 10.79 kB
+dist/assets/index-BE6hcwup.js   300.03 kB │ gzip: 97.57 kB
+✓ built in 24.60s

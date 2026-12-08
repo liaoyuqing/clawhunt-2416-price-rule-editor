@@ -1,0 +1,27 @@
+# AC 取证（实测值 + 证据文件）
+# 运行方式：cd repo && npm run build && node scripts/capture-evidence.mjs（脚本内起 preview 取运行时地址，不写死主机）
+# 测试：npm test（7 个文件 43 个用例全部通过，日志 docs/checks/test-run.log）
+
+AC1 | 接口返回的每条 422 错误都能在对应单元格看到红色标记（截图 + 组件测试）
+  实测：提交草稿 v3（底价 99999.00 元 ≥ 标准月单价、折扣 95%、封顶 50 天 < 赠送 100 天）后接口返回 422，共 3 条错误；顶部汇总文案「接口返回 422：共 3 处校验错误」，错误数 3；3 个单元格 data-error="true" 且红框红字：products[1].floorAmountCents、termTiers[1].discountPct、freeRent.capDays
+  组件测试：src/pages/PriceRulesPage.test.tsx > AC1：接口 422 的每条错误都标记到对应单元格并在顶部汇总数量（1.46s 通过）
+  截图：docs/screens/02-ac1-422-cell-errors.png
+  逐条定位证据：docs/checks/capture.log 第 02 行
+
+AC2 | 输入 12.34 时提交给接口的值为 1234 分（组件测试）
+  实测：独立办公室标准月单价输入 12.34（元），提交载荷 products[1].monthlyAmountCents = 1234，类型 number（整数分）；同轮底价 1.00 元提交为 100 分；其余产品金额同样为整数分（会议室 500000、开放工位 268000、活动厅 3600000）
+  组件测试：src/pages/PriceRulesPage.test.tsx > AC2：输入 12.34 元时提交给接口的金额是 1234 分（0.79s 通过）；单元测试 src/utils/money.test.ts 覆盖 12.34→1234、0.29/1.15 无浮点误差、三位小数拒绝
+  截图：docs/screens/03-ac2-payload-cents.png（载荷面板完整 JSON，private_office 一项 monthlyAmountCents 为 1234）
+  逐条定位证据：docs/checks/capture.log 第 03 行
+
+AC3 | 已发布版本的所有输入控件为禁用状态（组件测试）
+  实测：切到已发布版本 v2（生效中），输入框 34 个全部 disabled（34/34），计价单位下拉 4/4 禁用，增删行按钮禁用，发布按钮带 t-is-disabled 且不响应点击；页面顶部展示「该版本已发布（生效中），整页只读」提示
+  组件测试：src/pages/PriceRulesPage.test.tsx > AC3：已发布版本的所有输入控件为禁用状态（0.38s 通过）；已发布版本的发布按钮禁用，且顶部提示整页只读（0.12s 通过）
+  截图：docs/screens/04-ac3-published-readonly.png
+  逐条定位证据：docs/checks/capture.log 第 04 行
+
+AC4 | 版本对比截图中被修改的单元格高亮并显示新旧值
+  实测：对比 v1（已归档）与 v3（草稿），diff 接口返回「共 26 个单元格有变化」；左栏高亮 20 处、右栏高亮 26 处（右栏多出新增档位），每个变化单元格同时渲染旧值（红色删除线）与新值（绿色），新增档位标注「新增档位」
+  组件测试：src/pages/PriceRulesPage.test.tsx > AC4：版本对比调用 diff 接口，左右两栏高亮变化单元格并显示新旧值（0.30s 通过）
+  截图：docs/screens/05-ac4-version-diff.png
+  逐条定位证据：docs/checks/capture.log 第 05 行

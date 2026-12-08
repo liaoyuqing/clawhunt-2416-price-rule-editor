@@ -1,0 +1,29 @@
+# vitest 全量测试输出
+$ npm test
+
+> clawhunt-2416-price-rule-editor@1.0.0 test
+> vitest run
+
+
+ RUN  v3.0.5 .
+
+ ✓ src/utils/numbers.test.ts (4 tests) 6ms
+ ✓ src/utils/permissions.test.ts (6 tests) 7ms
+ ✓ src/utils/errorPath.test.ts (3 tests) 5ms
+ ✓ src/utils/money.test.ts (8 tests) 7ms
+ ✓ src/utils/publish.test.ts (5 tests) 13ms
+ ✓ src/api/mockServer.test.ts (7 tests) 486ms
+ ✓ src/pages/PriceRulesPage.test.tsx (10 tests) 5197ms
+   ✓ PriceRulesPage 权限与只读 > AC3：已发布版本的所有输入控件为禁用状态 371ms
+   ✓ PriceRulesPage 发布校验 > AC1：接口 422 的每条错误都标记到对应单元格并在顶部汇总数量 1433ms
+   ✓ PriceRulesPage 发布校验 > 本地格式校验不通过时不发请求，直接把单元格标红 581ms
+   ✓ PriceRulesPage 发布校验 > AC2：输入 12.34 元时提交给接口的金额是 1234 分 781ms
+   ✓ PriceRulesPage 发布校验 > 发布前二次确认：只点发布不提交，确认后才调用接口 568ms
+   ✓ PriceRulesPage 编辑与对比 > 租期折扣档可以增删行 355ms
+   ✓ PriceRulesPage 编辑与对比 > AC4：版本对比调用 diff 接口，左右两栏高亮变化单元格并显示新旧值 304ms
+   ✓ PriceRulesPage 编辑与对比 > 会所负责人可从现有版本复制出新草稿并直接编辑 456ms
+
+ Test Files  7 passed (7)
+      Tests  43 passed (43)
+   Start at  22:02:33
+   Duration  26.08s (transform 1.58s, setup 3.80s, collect 24.45s, tests 5.72s, environment 5.67s, prepare 817ms)

@@ -1,0 +1,5 @@
+# TypeScript 类型检查输出
+$ npm run typecheck
+
+> clawhunt-2416-price-rule-editor@1.0.0 typecheck
+> tsc --noEmit
